@@ -5,6 +5,12 @@ title: Projects
 
 ## Projects
 
+### 育才漫游 · NEYC Campus Simulator
+
+A browser-based 3D exploration game set on the Hunnan campus of Northeast Yucai School. Walk through campus departments or take a car around the athletics track.
+
+- [Play NEYC Campus Simulator](/neyc-simulator/)
+
 ### The Sound Cabinet
 
 A collection of phonetics-based learning tools, including my VowelScope and ConsonantScope experiments, alongside resources for IPA, tones, and speech analysis.

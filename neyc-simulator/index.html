@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#18221b">
+  <meta name="description" content="在东北育才学校浑南校区的数字场景中步行和试驾。">
+  <title>育才漫游 · 浑南校区</title>
+  <link rel="icon" href="data:,">
+  <script type="module" crossorigin src="/neyc-simulator/assets/index-And2wPz3.js"></script>
+  <link rel="stylesheet" crossorigin href="/neyc-simulator/assets/index-DFUEKZ0q.css">
+</head>
+<body>
+  <main id="hud" aria-label="游戏界面">
+    <header class="hud-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div>
+          <h1>育才漫游</h1>
+          <p id="location">浑南校区</p>
+          <p id="department-status" role="status" hidden></p>
+        </div>
+      </div>
+      <section class="compass" aria-label="镜头朝向">
+        <span class="compass-needle" aria-hidden="true"></span>
+        <div class="compass-window" aria-hidden="true">
+          <div id="compass-tape" class="compass-tape"></div>
+        </div>
+        <output id="heading" class="heading">N · 000°</output>
+      </section>
+      <div class="hud-actions">
+        <button id="time-button" class="hud-button" type="button" title="切换时间" aria-label="切换时间">
+          <span class="sun-icon" aria-hidden="true"></span><span id="time">白天</span>
+        </button>
+        <button id="menu-button" class="hud-button" type="button" aria-haspopup="dialog">
+          <span class="menu-icon" aria-hidden="true"><i></i><i></i></span><span>菜单</span><kbd>Esc</kbd>
+        </button>
+      </div>
+    </header>
+
+    <aside class="minimap-panel" aria-label="小地图">
+      <div class="minimap-shell">
+        <canvas id="minimap" width="360" height="360" aria-label="北向校区小地图"></canvas>
+        <span class="map-north" aria-hidden="true">N</span>
+        <span class="map-scale" aria-hidden="true">50 m</span>
+      </div>
+      <p id="route-status" class="route-status">下一站 · 高中部主楼</p>
+      <a id="attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
+      <a id="building-attribution" target="_blank" rel="noopener noreferrer" hidden></a>
+      <a id="elevation-attribution" href="https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM" target="_blank" rel="noopener noreferrer">Copernicus DEM</a>
+    </aside>
+
+    <section class="control-panel" aria-label="当前操作">
+      <div id="interaction" class="interaction" hidden><kbd>E</kbd><span id="interaction-label">上车</span></div>
+      <div class="quick-controls">
+        <span><kbd>WASD</kbd><span id="move-help">移动</span></span>
+        <span><kbd>Space</kbd><span id="space-help">跳跃</span></span>
+        <span><kbd>C</kbd>镜头</span>
+        <span><kbd>R</kbd>重置</span>
+      </div>
+    </section>
+
+    <section id="speedometer" class="telemetry" aria-label="速度表">
+      <div class="speed-dial">
+        <div class="dial-ticks" aria-hidden="true"></div>
+        <div class="dial-progress" aria-hidden="true"></div>
+        <div class="dial-reading">
+          <output id="speed" aria-label="每小时公里数">0</output>
+          <span>km/h</span>
+        </div>
+      </div>
+      <div class="mode"><span class="mode-led" aria-hidden="true"></span><span id="mode">步行</span></div>
+    </section>
+
+    <section id="touch-controls" class="touch-controls" aria-label="触屏操作" hidden>
+      <div id="touch-stick" role="group" aria-label="移动或转向">
+        <span class="touch-thumb" aria-hidden="true"></span>
+        <span id="touch-stick-label" class="touch-stick-label" aria-hidden="true">移动</span>
+      </div>
+      <button id="touch-interact" class="touch-button touch-interact" type="button" data-press="KeyE" hidden>上车</button>
+      <div class="touch-actions">
+        <div class="touch-shortcuts">
+          <button class="touch-button" type="button" data-press="KeyC">镜头</button>
+          <button class="touch-button" type="button" data-press="KeyR">重置</button>
+        </div>
+        <div class="touch-foot" id="touch-foot">
+          <button class="touch-button" type="button" data-hold="ShiftLeft">奔跑</button>
+          <button class="touch-button touch-primary" type="button" data-hold="Space">跳跃</button>
+        </div>
+        <div class="touch-drive" id="touch-drive" hidden>
+          <button class="touch-button" type="button" data-hold="KeyS">刹车<span>倒车</span></button>
+          <button class="touch-button touch-primary" type="button" data-hold="KeyW">油门</button>
+          <button class="touch-button touch-drift" type="button" data-hold="Space">手刹</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="crosshair" hidden aria-hidden="true"></div>
+    <div id="status" class="status" role="status">正在载入校园…</div>
+  </main>
+
+  <dialog id="pause-menu" aria-labelledby="pause-title">
+    <div class="pause-header">
+      <div>
+        <p class="pause-kicker">育才漫游</p>
+        <h2 id="pause-title">已暂停</h2>
+      </div>
+      <button type="button" id="resume-button" class="button-primary" autofocus>继续 <kbd>Esc</kbd></button>
+    </div>
+    <div class="pause-grid">
+      <section class="pause-section" aria-labelledby="travel-title">
+        <h3 id="travel-title">快速传送</h3>
+        <div id="destinations"></div>
+        <section id="department-menu" class="department-menu" aria-labelledby="department-title" hidden>
+          <h3 id="department-title">学部分区</h3>
+          <div id="department-destinations"></div>
+        </section>
+        <div class="graphics">
+          <h3 id="graphics-title">画质</h3>
+          <fieldset aria-labelledby="graphics-title">
+            <label><input type="radio" name="quality" value="low"><span>低</span></label>
+            <label><input type="radio" name="quality" value="medium" checked><span>中</span></label>
+            <label><input type="radio" name="quality" value="high"><span>高</span></label>
+          </fieldset>
+        </div>
+      </section>
+      <section class="pause-section controls-section" aria-labelledby="controls-title">
+        <h3 id="controls-title">操作</h3>
+        <dl class="guide keyboard-guide">
+          <div><dt><kbd>WASD</kbd></dt><dd>移动／转向</dd></div>
+          <div><dt><kbd>鼠标</kbd> <kbd>← →</kbd></dt><dd>转动视角</dd></div>
+          <div><dt><kbd>Shift</kbd> <kbd>Z</kbd></dt><dd>奔跑／慢走</dd></div>
+          <div><dt><kbd>Space</kbd></dt><dd>跳跃／手刹</dd></div>
+          <div><dt><kbd>E</kbd></dt><dd>上车／下车</dd></div>
+          <div><dt><kbd>C</kbd></dt><dd>切换镜头</dd></div>
+          <div><dt><kbd>R</kbd></dt><dd>重置位置</dd></div>
+          <div><dt><kbd>T</kbd></dt><dd>切换时间</dd></div>
+        </dl>
+        <p class="guide-note keyboard-guide">点击画面后用鼠标转动视角。驾驶时按 S 刹车或倒车。</p>
+        <dl class="guide touch-guide">
+          <div><dt>左摇杆</dt><dd>移动／转向</dd></div>
+          <div><dt>滑动画面</dt><dd>转动视角</dd></div>
+          <div><dt>按住奔跑</dt><dd>加速跑</dd></div>
+          <div><dt>按住刹车</dt><dd>停车后倒车</dd></div>
+          <div><dt>转向加手刹</dt><dd>驾驶时漂移</dd></div>
+        </dl>
+      </section>
+    </div>
+    <p class="independent">独立制作的校园探索游戏。</p>
+  </dialog>
+</body>
+</html>
