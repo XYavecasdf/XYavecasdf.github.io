@@ -14,6 +14,7 @@ This site serves as a record of my projects, blogs, and evolving research intere
 - [Projects](/projects/)
 - [The Sound Cabinet — phonetics tools](/sound-cabinet/)
 - [Word Roots & Etymology Atlas](/word-power/)
+- [育才漫游 — NEYC Campus Simulator](/neyc-simulator/)
 - [Blog](/blog/)
 - [Experience](/experience/)
 - [Contact](/contact/)
