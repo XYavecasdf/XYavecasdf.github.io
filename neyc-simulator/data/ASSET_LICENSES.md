@@ -7,7 +7,7 @@
 | 地形高程 | Copernicus DEM GLO-30，瓦片 `Copernicus_DSM_COG_10_N41_00_E123_00_DEM`，适用 Copernicus DEM GLO-30 许可。 [数据与许可](https://registry.opendata.aws/copernicus-dem/) |
 | 主楼照片参照 | Sitao Xiang，`NEYC senior high division.jpg`，拍摄于 2011 年，CC BY-SA 4.0。供建模参考，发布包内仅含自行制作的几何和材质。 [Wikimedia Commons 照片与署名](https://commons.wikimedia.org/wiki/File:NEYC_senior_high_division.jpg) |
 | 浑南校区全景参照 | Neyc.alumni.france，`Hunnan-1.jpg`，CC BY-SA 4.0。用于辨认南门的浅色弧顶及周围楼体配色。 [Wikimedia Commons 全景与署名](https://commons.wikimedia.org/wiki/File:Hunnan-1.jpg) |
-| 中文字体 | Noto Sans SC 的局部字符子集，SIL Open Font License 1.1。许可正文随字体提供。 [Noto Sans SC](https://fonts.google.com/noto/specimen/Noto+Sans+SC) · [许可正文](public/fonts/OFL-Noto-Sans-SC.txt) |
+| 中文字体 | Noto Sans SC 的局部字符子集，SIL Open Font License 1.1。许可正文随字体提供。 [Noto Sans SC](https://fonts.google.com/noto/specimen/Noto+Sans+SC) · [许可正文](../fonts/OFL-Noto-Sans-SC.txt) |
 | 地面细节、车辆、角色、南门和建筑几何 | 本项目以代码生成的校园道具和风格化模型。通用输入、物理、摄像机和场景工具复用了同所有者的 NUS Simulator 模块，基础版本为 `8038122`。 |
 
 Copernicus elevation attribution — Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
